@@ -9,7 +9,7 @@
     "dev": "next dev -H 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start -H 127.0.0.1",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint src tests scripts --max-warnings=0",
     "test": "node --test tests/public.test.mjs && node scripts/contracts.mjs && vitest run",
     "test:e2e": "node scripts/e2e.mjs",
