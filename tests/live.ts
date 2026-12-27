@@ -72,10 +72,10 @@ async function run(){
  const purchase={mode:'MANUAL',goal:'PURCHASE',stateRev:0}
  const confirm={stateRev:0,digest:doc.items[0].digest,documentRev:doc.items[0].documentRev}
  for(const [path,data,cookie,status] of [
-  [cancel,{runRev:1},a.cookie,409],[cancel,{runRev:2},b.cookie,404],[cancel,{runRev:2},a.cookie,503],
-  ['runs',purchase,'',401],['runs',purchase,a.cookie,503],['runs',{...purchase,stateRev:3},a.cookie,409],
+  [cancel,{runRev:1},a.cookie,409],[cancel,{runRev:2},b.cookie,404],
+  ['runs',purchase,'',401],['runs',{...purchase,mode:'AI',aiConsent:true},a.cookie,503],['runs',{...purchase,stateRev:3},a.cookie,409],
   ['runs',{...purchase,actor:'OWNER'},a.cookie,400],['runs',{...purchase,text:'x'.repeat(16385)},a.cookie,413],
-  [p+'/confirm',confirm,b.cookie,404],[p+'/confirm',confirm,a.cookie,503],
+  [p+'/confirm',confirm,b.cookie,404],
   [p+'/confirm',{...confirm,documentRev:99},a.cookie,409],[p+'/confirm',{...confirm,digest:'0'.repeat(64)},a.cookie,409]
  ] as const){
   const r=await post(path,data,cookie)
@@ -97,7 +97,10 @@ async function run(){
  console.log('PASS C16 C17 C18: guarded 400/401/403/404/409/413/415/503, unchanged DB')
  const old=await owner.query('select count(*)::int n from channel_listings where store_id=$1',[first])
  assert.equal(old.rows[0].n,24)
- const attempts=await Promise.all([1,2].map(()=>post('demo/reset',{confirm:true,stateRev:0},a.cookie)))
+ assert.equal((await post(cancel,{runRev:2},a.cookie)).body.status,'CANCELLED')
+ assert.equal((await post('runs',purchase,a.cookie)).body.status,'QUEUED')
+ assert.equal((await post(p+'/confirm',confirm,a.cookie)).body.status,'CONFIRMED')
+ const attempts=await Promise.all([1,2].map(()=>post('demo/reset',{confirm:true,stateRev:1},a.cookie)))
  assert.deepEqual(attempts.map(x=>x.status).sort(),[200,401])
  const rotated=attempts.find(x=>x.status===200)!
  assert(rotated.cookie&&rotated.cookie!==a.cookie)

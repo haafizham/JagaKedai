@@ -74,6 +74,7 @@ export function checkEvidence(value:unknown,sources:ReadonlySet<string>,rev:numb
  if((value.reason==='COMPARABLE')!==!!x || (x&&(x.extraSold>x.gap||x.baseRef===x.higherRef)))reject(422,'BASIS')
 }
 export function validateResponse(route:Route,value:unknown,proof?:{sources:ReadonlySet<string>;rev:number}){
+ if(route.op==='advance'&&Array.isArray(value)&&value.every(e=>accepts('Event',e)))return
  if(!route.output?.(value))reject(503,'INVALID_'+route.op.toUpperCase())
  if(accepts('Run',value)&&value.recovery){
   const report=value.recovery

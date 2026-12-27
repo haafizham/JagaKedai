@@ -10,6 +10,24 @@ Dari akar produk dengan Node 24.x dan npm 11, jalankan `npm ci`, `npm run typech
 
 Kontribusi pengembangan dibantu Codex. Tinjau hasil sebelum rilis. Next.js, React, Tailwind dan pg berlisensi MIT, TypeScript dan Drizzle ORM Apache-2.0. Lockfile aplikasi dan QA terpisah.
 
+## Perhitungan lokal
+
+`src/lib/domain/` berisi fungsi murni untuk Klasik dan Acara. Jalankan `npm test` dari akar produk. Masukan sintetis ada di `fixtures/`. Fungsi ini belum dihubungkan ke tindakan bisnis di layar.
+
+- Gunakan katalog yang sudah dikonfirmasi dan target per menu yang sudah ditinjau. `requirements` menerima stok awal, unit tak layak dan PO yang dipertahankan. `available` mengurangi kapasitas pemasok dari stok kemasan awal. Jangan memasukkan penerimaan yang sama dua kali. `funds` memakai kas saat ini dan jumlah porsi awal.
+- `solve` mencari kemasan untuk kekurangan fisik. Berikan `work` dengan batas waktu dari pemanggil. Sebelum menindaklanjuti, periksa status, jalankan `checkPlan` dengan batas dana terkini dan tinjau risiko. `compare` memakai permintaan yang sama untuk pemasok tunggal. `reducePortions` hanya untuk Klasik. Acara menjaga komitmen pelanggan dan pengaman.
+- `valuation` menerima katalog untuk basis indikatif, rencana baru yang sudah diperiksa dan PO terikat. Penolakan satu PO membatasi pencarian penggantinya. Pengecualian di seluruh katalog juga mengubah basis indikatif. `listings` menghitung estimasi biaya penggantian, `preview` hanya simulasi. `project` memakai biaya pemakaian tertimbang. Kas setelah pembayaran PO belum dipotong operasi. Hasil siklus bergantung pada asumsi volume penjualan dan biaya yang dimasukkan.
+
+### Pemulihan dan keputusan
+
+Gunakan `searchRecovery` untuk memeriksa seluruh rentang Acara yang diizinkan. Masukkan target aktif, jumlah porsi awal untuk dana operasi, stok awal sebelum penerimaan, saldo terkini sesudah pembayaran, serta semua PO aktif lengkap dengan versi, nilai, waktu tiba dan status pembayaran. Hanya pesanan belum dibayar yang boleh ditandai dapat diganti oleh server. Identitas, baris dan ongkir PO terikat tetap berlaku. Keterlambatan menambah risiko persediaan akhir. Hasil tanpa rencana pembelian hanya menunjukkan kapasitas.
+
+Pencarian dibatasi 2.048 komposisi, 2 juta kunjungan dan 5 detik per analisis. Berikan fungsi `expired` untuk sisa waktu yang lebih pendek atau pembatalan. Jika terpotong, minta keputusan pemilik. `narrowScope` memerlukan pertanyaan LIMIT aktif dan referensi batasan baru dari server. Hasilnya perlu dianalisis kembali.
+
+Gunakan `analyze` dari `decision.ts` dengan basis yang sama untuk semua kandidat. Berikan revisi terkini, `setRef` unik per analisis (maksimum 60 karakter), referensi bukti, tingkat kerusakan dalam basis poin dan `sales: 'SINGLE_FIXED'` hanya untuk transaksi satu porsi dengan tarif tetap. Validasi ulang bukti dan hak pada server. Hanya `report` untuk kontrak publik. Baris analisis menyimpan sisa bahan, porsi yang berkurang dan rincian hitung. Titik impas menghitung semua pesanan wajib dan penjualan reguler. Ambang unggul mengasumsikan porsi dasar laku semua. Sinyal pelepasan kas tidak bisa dipilih sebagai pesanan.
+
+`compareSuppliers` menguji satu keranjang termurah per himpunan pemasok pada target tetap. Hasil teratas berlaku di antara kandidat yang diuji dalam batas. Simulasi 80% Acara membulatkan jumlah reguler secara keseluruhan. Klasik membulatkan per menu. Persetujuan dan perubahan kebijakan tetap terpisah dari perhitungan.
+
 ## Uji mandiri
 
 Dari direktori ini dengan Node.js 24.x jalankan `node scripts/verify.mjs`. Pemeriksaan kontrak dan batas keputusan tidak memerlukan akun, jaringan atau database.
@@ -45,7 +63,13 @@ Untuk pengujian HTTP setelah build, jalankan `node --env-file=.env.test.local no
 
 ## Kontrak dan batas operasi
 
-Jalankan `npm run api:check` untuk memeriksa versi OpenAPI 3.3.0, sidik, 26 operasi dan tipe. Regenerasi dengan `npm run api:generate` setelah perubahan kontrak yang disetujui. Bentuk pesan, kelompok jawaban serta tujuh proyeksi diuji lewat `npm test`. Server memeriksa sesi pemilik sandbox, lingkup toko dan revisi dalam transaksi. Ajv 2020 memakai kontrak asli. Tipe hanya membantu kompilasi. Jalur bisnis termasuk konfirmasi perubahan, pembuatan rencana dan pengiriman belum aktif. Permintaan yang lolos pemeriksaan awal pada jalur itu tetap gagal dengan 503 dan transaksi dibatalkan.
+Jalankan `npm run api:check` untuk memeriksa versi OpenAPI 3.3.0, sidik, 26 operasi dan tipe. Regenerasi dengan `npm run api:generate` setelah perubahan kontrak yang disetujui. Bentuk pesan, kelompok jawaban serta tujuh proyeksi diuji lewat `npm test`. Server memeriksa sesi pemilik sandbox, lingkup toko dan revisi dalam transaksi. Ajv 2020 memakai kontrak asli. Tipe hanya membantu kompilasi.
+
+### Layanan transaksi manual
+
+Konfirmasi dokumen hanya setelah meninjau empat baris. Buat run MANUAL, panggil advance dengan Accept text/event-stream, kemudian baca kembali run dan checkpoint. Untuk Acara pilih opsi lewat answer sebelum meminta draf. Setiap perubahan material perlu ditinjau kembali. Persetujuan terikat pada digest, versi dan seluruh risiko yang diakui pemilik. Setelah respons terputus baca ulang status lewat GET dan gunakan kembali kunci yang sama untuk maksud identik.
+
+Server menjalankan outbox simulasi seusai transaksi dan saat sesi dipakai kembali. Status pesan terpisah dari PO. UNKNOWN perlu keputusan pemilik dengan pengakuan risiko duplikasi. Gunakan balasan terstruktur untuk simulator. Teks bebas menunggu tinjauan dan tidak mengubah syarat. Penerimaan penuh memindahkan stok dan melunasi hanya saldo yang masih terutang. PDF A4 JagaKedai memuat data fiktif pada saat persetujuan. Telegram dan model eksternal tetap mati. Jalankan `npm run test:integration` dengan PostgreSQL lokal terisolasi untuk menguji layanan. Layar transaksi lengkap masih dalam pengembangan.
 
 ## Kerangka antarmuka
 

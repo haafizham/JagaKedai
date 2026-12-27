@@ -5,6 +5,9 @@ import {localConfig,connectPool} from '../src/lib/db/config'
 import {transaction,setStore,resolve} from '../src/lib/db/store'
 import {migrate} from '../scripts/migrate'
 import {quota} from '../src/lib/application/session'
+import {manual} from './manual'
+import {orders} from './orders'
+import {simulation} from './simulation'
 
 const digest=()=>createHash('sha256').update(randomBytes(32)).digest('hex')
 const a=randomUUID(),b=randomUUID(),da=digest(),db=digest()
@@ -22,6 +25,7 @@ async function suite(){
  const pool=connectPool(test.connectionString,2)
  const owner=connectPool(localConfig('test',true).connectionString,1)
  const subject=digest()
+ const ids:string[]=[]
  try{
   for(const [target,raw] of [['dev',dev.connectionString],['test',test.connectionString]] as const){
    const other=connectPool(raw.replace('jagakedai_'+target,target==='test'?'jagakedai_dev':'jagakedai_test'))
@@ -94,13 +98,16 @@ async function suite(){
    await c.query("insert into cycles(store_id,target,operating) values ($1,'{}',0)",[a])
   }),{code:'23505'})
   console.log('PASS C17 RLS, pool reuse, dual sessions, denied cross-db, append-only audit, F29 80/13, rollback',tables.rowCount)
+  await manual(pool,owner,ids)
+  await orders(pool,owner,ids)
+  await simulation(pool,owner,ids)
  }finally{
   await pool.end()
   await owner.query("delete from rate_limits where kind='test' and subject=$1",[subject])
-  try{await owner.query('delete from jk.stores where id=any($1::uuid[])',[[a,b]])}finally{await owner.end()}
+  try{await owner.query('delete from jk.stores where id=any($1::uuid[])',[[a,b,...ids]])}finally{await owner.end()}
  }
 }
 suite().catch(error=>{
- console.error('FAIL integration',error.code??error.name,error.position??'',error.stack?.match(/(?:integration|migrate|config|store)\.ts:\d+/)?.[0])
+ console.error('FAIL integration',error.code??error.name,error.position??'',error.stack?.match(/[\w-]+\.ts:\d+/g)?.slice(0,6))
  process.exitCode=1
 })
