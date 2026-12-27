@@ -1,0 +1,21 @@
+{
+  "budgetLimitIdr": 3400000,
+  "policy": {
+    "commitments": [
+      {
+        "ref": "ACARA_KAMPUS",
+        "menu": "GBJ",
+        "committedPortions": 80,
+        "commitmentStatus": "PREPAID",
+        "fulfillmentDeadlineHours": 15,
+        "netPerPortionIdr": 23000
+      }
+    ],
+    "prepHours": 2,
+    "flexibility": [
+      {"menu": "GKL", "minimumRequiredPortions": 0}
+    ],
+    "priority": "KEEP_PORTIONS",
+    "allowBudgetPreview": true
+  }
+}

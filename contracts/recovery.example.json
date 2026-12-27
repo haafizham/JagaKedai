@@ -1,0 +1,56 @@
+{
+  "create": {
+    "mode": "AI",
+    "goal": "PURCHASE",
+    "aiConsent": true,
+    "stateRev": 7,
+    "targets": {
+      "GBJ": 80,
+      "GKL": 40,
+      "NKC": 40,
+      "PGO": 60,
+      "GSI": 30
+    },
+    "budgetLimitIdr": 3400000,
+    "policy": {
+      "commitments": [
+        {
+          "ref": "ACARA_KAMPUS",
+          "menu": "GBJ",
+          "committedPortions": 80,
+          "commitmentStatus": "PREPAID",
+          "fulfillmentDeadlineHours": 15,
+          "netPerPortionIdr": 23000
+        }
+      ],
+      "prepHours": 2,
+      "flexibility": [
+        {
+          "menu": "GKL",
+          "minimumRequiredPortions": 0
+        }
+      ],
+      "priority": "KEEP_PORTIONS",
+      "allowBudgetPreview": true
+    }
+  },
+  "answer": {
+    "runRev": 3,
+    "questionId": "q7",
+    "recoverySelection": {
+      "optionRef": "r242",
+      "basisRev": 12,
+      "acceptLimitForReviewIdr": 3401600
+    }
+  },
+  "decision": {
+    "stateRev": 12,
+    "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "decision": "APPROVE",
+    "acknowledgements": [
+      "REDUCED_PORTIONS",
+      "RAISE_LIMIT",
+      "MARGIN_RISK"
+    ]
+  }
+}

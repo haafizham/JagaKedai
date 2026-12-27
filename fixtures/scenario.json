@@ -1,0 +1,789 @@
+{
+  "store": {
+    "name": "Dapur Geprek Bara (fiktif)",
+    "ownerName": "Budi (fiktif)",
+    "city": "Bogor",
+    "cashBalanceIdr": 6500000,
+    "minimumReserveIdr": 2000000,
+    "minMarginBps": 2000,
+    "maxPriceIncreaseBps": 1500,
+    "productionLeadHours": 13
+  },
+  "suppliers": [
+    {
+      "code": "SUP-UNGGAS",
+      "name": "CV Sumber Unggas Mandiri (fiktif)",
+      "shippingFeeIdr": 25000,
+      "minOrderIdr": 100000,
+      "leadTimeHours": 6,
+      "order": 0
+    },
+    {
+      "code": "SUP-TANI",
+      "name": "Agen Sembako Tani Jaya (fiktif)",
+      "shippingFeeIdr": 20000,
+      "minOrderIdr": 100000,
+      "leadTimeHours": 8,
+      "order": 1
+    },
+    {
+      "code": "SUP-KEMAS",
+      "name": "PT Grosir Kemasan Nusantara (fiktif)",
+      "shippingFeeIdr": 15000,
+      "minOrderIdr": 50000,
+      "leadTimeHours": 12,
+      "order": 2
+    },
+    {
+      "code": "SUP-SERBA",
+      "name": "Grosir Serba Ada Makmur (fiktif)",
+      "shippingFeeIdr": 30000,
+      "minOrderIdr": 0,
+      "leadTimeHours": 4,
+      "order": 3
+    }
+  ],
+  "ingredients": [
+    {
+      "sku": "AYM",
+      "name": "Ayam fillet",
+      "unit": "g",
+      "stock": 4000,
+      "safetyStock": 2000,
+      "openingValueIdr": 200000,
+      "allowanceBps": 300
+    },
+    {
+      "sku": "CBR",
+      "name": "Cabai rawit merah",
+      "unit": "g",
+      "stock": 800,
+      "safetyStock": 500,
+      "openingValueIdr": 48000,
+      "allowanceBps": 500
+    },
+    {
+      "sku": "BWG",
+      "name": "Bawang putih",
+      "unit": "g",
+      "stock": 700,
+      "safetyStock": 300,
+      "openingValueIdr": 26600,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "BRS",
+      "name": "Beras",
+      "unit": "g",
+      "stock": 9000,
+      "safetyStock": 5000,
+      "openingValueIdr": 130500,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "MNY",
+      "name": "Minyak goreng",
+      "unit": "ml",
+      "stock": 3000,
+      "safetyStock": 2000,
+      "openingValueIdr": 54000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "TPG",
+      "name": "Tepung bumbu",
+      "unit": "g",
+      "stock": 2500,
+      "safetyStock": 1000,
+      "openingValueIdr": 40000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "TLR",
+      "name": "Telur ayam",
+      "unit": "pcs",
+      "stock": 60,
+      "safetyStock": 30,
+      "openingValueIdr": 132000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "KLT",
+      "name": "Kulit ayam",
+      "unit": "g",
+      "stock": 1000,
+      "safetyStock": 500,
+      "openingValueIdr": 28000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "KJU",
+      "name": "Saus keju",
+      "unit": "g",
+      "stock": 400,
+      "safetyStock": 200,
+      "openingValueIdr": 34000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "KPS",
+      "name": "Kopi susu",
+      "unit": "ml",
+      "stock": 6000,
+      "safetyStock": 1000,
+      "openingValueIdr": 180000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "TGL",
+      "name": "Teh gula aren",
+      "unit": "ml",
+      "stock": 10000,
+      "safetyStock": 2000,
+      "openingValueIdr": 120000,
+      "allowanceBps": 0
+    },
+    {
+      "sku": "KMS",
+      "name": "Kemasan",
+      "unit": "pcs",
+      "stock": 100,
+      "safetyStock": 100,
+      "openingValueIdr": 90000,
+      "allowanceBps": 0
+    }
+  ],
+  "catalog": [
+    {
+      "supplier": "SUP-UNGGAS",
+      "ingredient": "AYM",
+      "packSize": 5000,
+      "packPriceIdr": 250000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "AYM",
+      "packSize": 1000,
+      "packPriceIdr": 55000,
+      "moqPacks": 1,
+      "stockPacks": 60
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "CBR",
+      "packSize": 1000,
+      "packPriceIdr": 60000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "CBR",
+      "packSize": 500,
+      "packPriceIdr": 33000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "BWG",
+      "packSize": 1000,
+      "packPriceIdr": 38000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "BWG",
+      "packSize": 500,
+      "packPriceIdr": 21000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "BRS",
+      "packSize": 5000,
+      "packPriceIdr": 72500,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "BRS",
+      "packSize": 5000,
+      "packPriceIdr": 78000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "MNY",
+      "packSize": 2000,
+      "packPriceIdr": 36000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "MNY",
+      "packSize": 1000,
+      "packPriceIdr": 19500,
+      "moqPacks": 1,
+      "stockPacks": 40
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "TPG",
+      "packSize": 1000,
+      "packPriceIdr": 16000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "TPG",
+      "packSize": 1000,
+      "packPriceIdr": 17500,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-UNGGAS",
+      "ingredient": "TLR",
+      "packSize": 30,
+      "packPriceIdr": 66000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "TLR",
+      "packSize": 10,
+      "packPriceIdr": 24000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-UNGGAS",
+      "ingredient": "KLT",
+      "packSize": 1000,
+      "packPriceIdr": 28000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "KLT",
+      "packSize": 1000,
+      "packPriceIdr": 32000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-KEMAS",
+      "ingredient": "KJU",
+      "packSize": 1000,
+      "packPriceIdr": 85000,
+      "moqPacks": 1,
+      "stockPacks": 10
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "KJU",
+      "packSize": 500,
+      "packPriceIdr": 46000,
+      "moqPacks": 1,
+      "stockPacks": 10
+    },
+    {
+      "supplier": "SUP-KEMAS",
+      "ingredient": "KPS",
+      "packSize": 1000,
+      "packPriceIdr": 30000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "KPS",
+      "packSize": 1000,
+      "packPriceIdr": 33000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-KEMAS",
+      "ingredient": "TGL",
+      "packSize": 1000,
+      "packPriceIdr": 12000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "TGL",
+      "packSize": 1000,
+      "packPriceIdr": 14000,
+      "moqPacks": 1,
+      "stockPacks": 30
+    },
+    {
+      "supplier": "SUP-KEMAS",
+      "ingredient": "KMS",
+      "packSize": 100,
+      "packPriceIdr": 90000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "KMS",
+      "packSize": 50,
+      "packPriceIdr": 50000,
+      "moqPacks": 1,
+      "stockPacks": 20
+    }
+  ],
+  "menus": [
+    {
+      "sku": "GBJ",
+      "name": "Paket Geprek Bara Jumbo",
+      "bundleCandidate": false,
+      "recipe": {
+        "AYM": 150,
+        "CBR": 35,
+        "BWG": 8,
+        "BRS": 120,
+        "MNY": 40,
+        "TPG": 30,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "GKL",
+      "name": "Geprek Keju Lumer",
+      "bundleCandidate": false,
+      "recipe": {
+        "AYM": 120,
+        "CBR": 20,
+        "BWG": 5,
+        "BRS": 120,
+        "MNY": 35,
+        "TPG": 25,
+        "KJU": 30,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "NKC",
+      "name": "Nasi Kulit Crispy Sambal Matah",
+      "bundleCandidate": false,
+      "recipe": {
+        "KLT": 100,
+        "CBR": 20,
+        "BWG": 10,
+        "BRS": 150,
+        "MNY": 30,
+        "TPG": 20,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "PGO",
+      "name": "Paket Geprek Original",
+      "bundleCandidate": false,
+      "recipe": {
+        "AYM": 100,
+        "CBR": 15,
+        "BWG": 5,
+        "BRS": 120,
+        "MNY": 30,
+        "TPG": 25,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "GSI",
+      "name": "Ayam Geprek Sambal Ijo",
+      "bundleCandidate": false,
+      "recipe": {
+        "AYM": 110,
+        "CBR": 25,
+        "BWG": 6,
+        "BRS": 120,
+        "MNY": 30,
+        "TPG": 25,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "EKS",
+      "name": "Es Kopi Susu Bara",
+      "bundleCandidate": true,
+      "recipe": {
+        "KPS": 180,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "ETJ",
+      "name": "Es Teh Manis Jumbo",
+      "bundleCandidate": true,
+      "recipe": {
+        "TGL": 300,
+        "KMS": 1
+      }
+    },
+    {
+      "sku": "TLD",
+      "name": "Telur Dadar Crispy",
+      "bundleCandidate": true,
+      "recipe": {
+        "TLR": 2,
+        "TPG": 10,
+        "MNY": 20,
+        "CBR": 5,
+        "KMS": 1
+      }
+    }
+  ],
+  "listings": [
+    {
+      "menu": "GBJ",
+      "platform": "GOFOOD",
+      "priceIdr": 29000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 1500,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GBJ",
+      "platform": "GRABFOOD",
+      "priceIdr": 31000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GBJ",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 29000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 1500,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "GKL",
+      "platform": "GOFOOD",
+      "priceIdr": 28000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GKL",
+      "platform": "GRABFOOD",
+      "priceIdr": 30000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GKL",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 28000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "NKC",
+      "platform": "GOFOOD",
+      "priceIdr": 21000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "NKC",
+      "platform": "GRABFOOD",
+      "priceIdr": 23000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "NKC",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 21000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "PGO",
+      "platform": "GOFOOD",
+      "priceIdr": 19500,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "PGO",
+      "platform": "GRABFOOD",
+      "priceIdr": 23000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "PGO",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 21000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "GSI",
+      "platform": "GOFOOD",
+      "priceIdr": 22000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GSI",
+      "platform": "GRABFOOD",
+      "priceIdr": 25000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "GSI",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 23000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "EKS",
+      "platform": "GOFOOD",
+      "priceIdr": 18000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "EKS",
+      "platform": "GRABFOOD",
+      "priceIdr": 19000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "EKS",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 18000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "ETJ",
+      "platform": "GOFOOD",
+      "priceIdr": 9000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "ETJ",
+      "platform": "GRABFOOD",
+      "priceIdr": 10000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "ETJ",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 9000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    },
+    {
+      "menu": "TLD",
+      "platform": "GOFOOD",
+      "priceIdr": 14000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 1000,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "TLD",
+      "platform": "GRABFOOD",
+      "priceIdr": 15000,
+      "commissionBps": 2500,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 1100,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "ADD_ON",
+      "active": true
+    },
+    {
+      "menu": "TLD",
+      "platform": "SHOPEEFOOD",
+      "priceIdr": 14000,
+      "commissionBps": 2000,
+      "fixedFeeIdr": 0,
+      "taxOnCommissionBps": 0,
+      "merchantPromoBps": 0,
+      "commissionBase": "AFTER_MERCHANT_PROMO",
+      "feeTaxMode": "INCLUDED",
+      "active": true
+    }
+  ],
+  "targetPortions": {
+    "GBJ": 80,
+    "GKL": 40,
+    "NKC": 40,
+    "PGO": 60,
+    "GSI": 30
+  },
+  "priceDocument": [
+    {
+      "supplier": "SUP-UNGGAS",
+      "ingredient": "AYM",
+      "oldPackPriceIdr": 250000,
+      "newPackPriceIdr": 320000,
+      "packSize": 5000
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "AYM",
+      "oldPackPriceIdr": 55000,
+      "newPackPriceIdr": 70400,
+      "packSize": 1000
+    },
+    {
+      "supplier": "SUP-TANI",
+      "ingredient": "CBR",
+      "oldPackPriceIdr": 60000,
+      "newPackPriceIdr": 81000,
+      "packSize": 1000
+    },
+    {
+      "supplier": "SUP-SERBA",
+      "ingredient": "CBR",
+      "oldPackPriceIdr": 33000,
+      "newPackPriceIdr": 44550,
+      "packSize": 500
+    }
+  ],
+  "version": "JK3.0",
+  "provenance": "SYNTHETIC",
+  "cycleCase": {
+    "platform": "GOFOOD",
+    "soldBps": 10000,
+    "extraVariablePerPreparedIdr": 500,
+    "fixedCycleCostIdr": 150000,
+    "assumption": "SYNTHETIC"
+  }
+}

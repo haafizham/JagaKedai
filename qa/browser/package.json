@@ -1,0 +1,1 @@
+{"name":"jagakedai-browser-qa","version":"3.1.0","private":true,"engines":{"node":">=24 <25"},"scripts":{"selftest":"playwright test --config=playwright.config.cjs --grep @harness","test":"playwright test --config=playwright.config.cjs --grep @app"},"devDependencies":{"@playwright/test":"1.62.1","axe-core":"4.14.1"}}

@@ -1,0 +1,104 @@
+@import "tailwindcss" source(none);
+@import "../../ui/tokens.css";
+@source "./";
+@source "../components";
+
+html { scroll-padding-bottom: calc(var(--jk-nav-height, 0px) + 16px); }
+.jk-ui { font-family: system-ui, sans-serif; }
+.wrap { max-width: var(--jk-max); margin-inline: auto; width: calc(100% - 64px); }
+main { padding-block: 40px calc(48px + var(--jk-nav-height, 0px)); scroll-margin-top: 160px; }
+.jk-ui main:focus-visible { border-radius: 8px; outline-offset: 3px; }
+.skip { position: absolute; top: -300px; left: 8px; padding: 12px; background: var(--jk-surface); z-index: 3; }
+.skip:focus { top: 8px; }
+header { background: var(--jk-surface); border-bottom: 1px solid var(--jk-line); }
+.top, .brand, nav, .row, .mode, .eyebrow, .choices, .reserve, .steps li, .wait, .permit { display: flex; align-items: center; gap: 12px; }
+.top, .row { justify-content: space-between; flex-wrap: wrap; }
+.top { min-height: 80px; padding-block: 12px; }
+.brand { font-size: 1.25rem; font-weight: 700; letter-spacing: -.035em; gap: 10px; }
+.brand img { width:36px; height:36px; }
+svg, img { flex-shrink: 0; }
+nav { gap: 4px; flex-wrap: wrap; }
+button, nav a, dialog a, .action, .choices a, .textlink { align-items: center; display: inline-flex; justify-content: center; gap: 8px; font-weight: 600; cursor: pointer; border-radius: 8px; }
+button:disabled { cursor: not-allowed; }
+nav > *, dialog a { color: var(--jk-muted); padding: 8px 12px; }
+nav > *:hover, dialog a:hover, .choices > *:hover { background: var(--jk-canvas); color: var(--jk-brand); }
+nav [aria-current], dialog [aria-current], .choices [aria-pressed=true], .choices [aria-current] { background: var(--jk-tint); color: var(--jk-brand); font-weight: 700; }
+.mode, .tag { border-radius: 32px; font-size: var(--jk-meta); font-weight: 600; padding: 6px 12px; gap: 6px; background: var(--jk-warm); }
+.tag { background: var(--jk-tint); color: var(--jk-brand); }
+.eyebrow { font-weight: 600; color: var(--jk-brand); gap: 8px; font-size: var(--jk-meta); }
+h1, h2, h3 { padding-block: 4px; font-weight: 700; letter-spacing: -.025em; }
+h1 { font-size: var(--jk-h1); line-height: 1.2; margin-block: 4px; }
+h2, summary { font-size: var(--jk-h2); line-height: 1.3; font-weight: 700; }
+h3 { font-size: var(--jk-h3); line-height: 1.35; margin-top: 16px; }
+.muted, .lead, .meta, .steps p { color: var(--jk-muted); }
+.meta, .steps p { font-size: var(--jk-meta); line-height: 1.45; }
+.grid-plan { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 24px; align-items: start; margin-top: 24px; }
+.card, .tip, dialog { border-radius: 12px; background: var(--jk-surface); border: 1px solid var(--jk-line); padding: 24px; }
+.tip { background: var(--jk-tint); border-color: transparent; }
+.tip h3 { margin-top: 0; }
+.tip p { margin-top: 8px; }
+.section { max-width: 800px; margin-inline: auto; }
+.section > h1 { margin-bottom: 24px; }
+aside, .stack { display: grid; gap: 20px; }
+.steps li { align-items: start; margin-top: 16px; }
+.steps svg, .empty > svg, .reserve svg { color: var(--jk-brand); }
+summary { cursor: pointer; padding-block: 6px; }
+.textlink { color: var(--jk-brand); text-decoration: underline; text-underline-offset: 4px; margin-top: 8px; }
+.choices { flex-wrap: wrap; margin-block: 16px; }
+.choices > * { flex: 1 1 auto; padding: 12px; border: 1px solid var(--jk-control); text-align: center; }
+.choices > [aria-pressed=true], .choices > [aria-current] { border-color: var(--jk-brand); box-shadow: inset 0 0 0 1px var(--jk-brand); }
+.choices svg { color: var(--jk-brand); }
+hr { margin-block: 24px; border-color: var(--jk-line); }
+.reserve { gap: 8px; margin-block: 8px 16px; flex-wrap: wrap; }
+.reserve strong { margin-left: auto; font-size: 1.25rem; }
+label { display: block; font-weight: 600; padding: 4px 0; }
+label span, .permit { font-weight: 400; }
+input:not([type=checkbox]) { width: 100%; max-width: 640px; border: 1px solid var(--jk-control); border-radius: 8px; padding: 8px 12px; font-size: var(--jk-h3); }
+input[type=checkbox] { accent-color: var(--jk-brand); flex-shrink: 0; width: 20px; height: 20px; }
+#hint { margin-block: 4px 12px; }
+.invalid { color: var(--jk-risk); }
+.action { padding: 12px 20px; background: var(--jk-brand); color: var(--jk-surface); }
+.action:hover { background: var(--jk-hover); }
+.action:active { background: var(--jk-pressed); }
+.action:disabled { background: var(--jk-line); color: var(--jk-ink); }
+.wait { gap: 8px; margin-top: 12px; }
+.section .action { margin-top: 20px; }
+.empty { text-align: center; padding-block: 48px; }
+.empty > svg { margin: 0 auto 16px; }
+.empty p { max-width: 480px; margin: 8px auto; }
+dl { margin: 12px 0; }
+dl div { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding-block: 12px; border-bottom: 1px solid var(--jk-line); }
+dd { text-align: right; font-weight: 600; margin-left: auto; }
+dialog { position: fixed; inset: 0; margin: auto; width: min(400px, 92%); padding: 16px; border-radius: 16px; box-shadow: var(--jk-overlay); color: var(--jk-ink); }
+dialog::backdrop { background: rgb(0 0 0 / 35%); }
+dialog a { display: flex; justify-content: flex-start; margin-top: 12px; }
+@media (max-width: 1199px) {
+ nav > * { padding-inline: 8px; font-size: var(--jk-meta); }
+}
+@media (max-width: 1023px) {
+ .wrap { width: calc(100% - 48px); }
+ .grid-plan { grid-template-columns: 100%; }
+ nav { order: 3; width: 100%; justify-content: space-between; }
+}
+@media (max-width: 767px) {
+ .wrap { width: calc(100% - 32px); }
+ .top { min-height: 64px; padding-block: 8px; gap: 4px; }
+ main { padding-top: 24px; }
+ .card, .tip { padding: 16px; }
+ .grid-plan { margin-top: 20px; gap: 16px; }
+ .choices { gap: 8px; }
+ .plan .choices > * { width: 100%; justify-content: flex-start; text-align: left; }
+ .action { width: 100%; }
+ nav { position: fixed; z-index: 2; inset: auto 0 0; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--jk-line); background: var(--jk-surface); gap: 2px; }
+ nav > * { flex: 1 0 auto; flex-direction: column; font-size: var(--jk-meta); gap: 4px; padding: 6px 2px; }
+ .jk-ui nav :focus-visible { outline-offset: -3px; }
+ .mode { padding: 6px 8px; }
+}
+@media (max-width: 359px) {
+ .wrap { width: calc(100% - 24px); }
+ .top .brand { gap: 8px; }
+}
+@media (max-height: 480px) {
+ nav { position: static; }
+}
+

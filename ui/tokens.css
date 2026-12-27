@@ -1,0 +1,62 @@
+/* JagaKedai · import sekali di CSS global, setelah reset. Satuan rem mengikuti preferensi pengguna. */
+:root {
+  --jk-canvas: #FAFAF6;
+  --jk-surface: #FFFFFF;
+  --jk-ink: #172B28;
+  --jk-muted: #4D625E;
+  --jk-brand: #105C49;
+  --jk-hover: #0C493B;
+  --jk-pressed: #08392F;
+  --jk-tint: #E4F4EC;
+  --jk-line: #D4E1DB;
+  --jk-control: #73867E;
+  --jk-warn: #A85A08;
+  --jk-warm: #FFF5E5;
+  --jk-risk: #B42318;
+  --jk-rose: #FFF0EF;
+  --jk-focus: #155BAC;
+  --jk-accent: #AEE8B5;
+  --jk-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --jk-meta: 0.875rem;
+  --jk-body: 1rem;
+  --jk-h3: 1.125rem;
+  --jk-h2: 1.375rem;
+  --jk-h1: clamp(1.5rem, 1.12rem + 1.7vw, 2.25rem);
+  --jk-amount: clamp(1.25rem, 1rem + 1.1vw, 1.875rem);
+  --jk-s1: 4px;
+  --jk-s2: 8px;
+  --jk-s3: 12px;
+  --jk-s4: 16px;
+  --jk-s5: 20px;
+  --jk-s6: 24px;
+  --jk-s8: 32px;
+  --jk-s12: 48px;
+  --jk-hit: 44px;
+  --jk-radius-control: 8px;
+  --jk-radius-card: 12px;
+  --jk-radius-sheet: 16px;
+  --jk-raise: 0 2px 6px rgb(23 43 40 / 6%);
+  --jk-overlay: 0 12px 38px rgb(23 43 40 / 16%);
+  --jk-fast: 120ms;
+  --jk-enter: 180ms;
+  --jk-ease: cubic-bezier(.2,0,0,1);
+  --jk-max: 1200px;
+}
+:where(.jk-ui) {
+  background-color: var(--jk-canvas);
+  color: var(--jk-ink);
+  font: 400 var(--jk-body)/1.5 var(--jk-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.jk-ui :focus-visible { outline: 3px solid var(--jk-focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--jk-surface); }
+.jk-ui :where(button, input:not([type=hidden],[type=radio],[type=checkbox]), select, summary, .jk-hit) { min-block-size: var(--jk-hit); min-inline-size: var(--jk-hit); }
+.jk-ui :where(button, a, input, select, summary) { scroll-margin-block: 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --jk-fast: 0ms; --jk-enter: 0ms; }
+  .jk-ui, .jk-ui *, .jk-ui *::before, .jk-ui *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .jk-ui :focus-visible { outline-color: Highlight; }
+  .jk-ui [aria-pressed=true], .jk-ui [aria-current=page] { border: 2px solid Highlight; }
+}
